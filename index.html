@@ -3,17 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خدمات الإنترنت | باقة المتابعة والتشغيل الشهري للمواقع والمتاجر</title>
+  <title>خدمات الإنترنت الشاملة | باقة المتابعة والتشغيل الشهري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #182133;
-      --text: #f3f6fb;
-      --muted: #9aa6bd;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg-main: #0f0a1a;
+      --bg-card: #19112b;
+      --bg-card-2: #22173b;
+      --text-main: #f8f5ff;
+      --text-muted: #c4b8df;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --purple-glow: rgba(124, 58, 237, 0.22);
+      --border: rgba(212, 175, 55, 0.22);
       --radius: 16px;
     }
 
@@ -28,10 +33,13 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 45%), var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      font-family: 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at top right, var(--purple-glow), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.08), transparent 40%),
+        var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
     }
 
     a {
@@ -51,7 +59,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(11, 15, 23, 0.82);
+      background: rgba(15, 10, 26, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
@@ -60,36 +68,29 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 68px;
+      min-height: 70px;
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gold);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
     }
 
     .nav-links a:hover {
-      color: var(--text);
+      color: var(--gold);
     }
 
     .btn {
@@ -97,58 +98,66 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 20px;
       border-radius: 12px;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
       border: 1px solid transparent;
-      cursor: pointer;
       transition: 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #06101a;
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158, var(--gold));
+      color: #160f24;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
+    .btn-gold:hover {
+      filter: brightness(1.06);
     }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
+    .btn-outline {
+      background: var(--bg-card-2);
+      color: var(--text-main);
       border-color: var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: rgba(255, 255, 255, 0.22);
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .hero {
-      padding: 64px 0 44px;
+      padding: 64px 0 42px;
     }
 
     .badge {
-      display: inline-block;
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      font-size: 0.82rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(1.85rem, 4.2vw, 2.9rem);
-      line-height: 1.25;
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+      line-height: 1.28;
       font-weight: 800;
       margin-bottom: 16px;
     }
 
+    h1 span {
+      color: var(--gold);
+    }
+
     .lead {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 1.05rem;
       max-width: 720px;
       margin-bottom: 28px;
@@ -161,7 +170,7 @@
     }
 
     section {
-      padding: 40px 0;
+      padding: 38px 0;
     }
 
     .section-head {
@@ -172,10 +181,11 @@
       font-size: 1.5rem;
       font-weight: 800;
       margin-bottom: 6px;
+      color: var(--text-main);
     }
 
     .section-head p {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.96rem;
     }
 
@@ -192,43 +202,52 @@
     }
 
     .card {
-      background: var(--surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
     }
 
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 10px;
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .card p,
-    .card li {
-      color: var(--muted);
-      font-size: 0.94rem;
+    .card-head i {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
     }
 
     ul.clean {
       list-style: none;
       display: grid;
-      gap: 9px;
-      margin-top: 10px;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
-    ul.clean li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 900;
-      margin-left: 8px;
+    ul.clean li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .box-warn {
-      border-right: 4px solid var(--accent-2);
+    ul.clean li i {
+      color: var(--gold);
+      margin-top: 6px;
+      font-size: 0.72rem;
     }
 
     details {
-      background: var(--surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 18px;
@@ -238,17 +257,17 @@
     summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.96rem;
+      color: var(--text-main);
     }
 
     details p {
       margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
     }
 
     .cta-box {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.08));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(212, 175, 55, 0.14));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
@@ -262,9 +281,9 @@
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0 36px;
-      color: var(--muted);
-      font-size: 0.88rem;
       text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     @media (max-width: 680px) {
@@ -278,29 +297,32 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span>خدمات الإنترنت</span>
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>خدمات الإنترنت الشاملة</span>
       </a>
       <nav class="nav-links">
         <a href="#included">ما يشمله الشهر</a>
         <a href="#scope">حدود الباقة</a>
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
-      <a href="#contact" class="btn btn-primary">اطلب الباقة</a>
+      <a href="#contact" class="btn btn-gold">اطلب الباقة</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container">
-        <span class="badge">باقة المتابعة والتشغيل الشهري</span>
-        <h1>حافظ على استقرار موقعك أو متجرك وتشغيله اليومي دون أعطال مفاجئة</h1>
+        <span class="badge"><i class="fa-solid fa-crown"></i> باقة المتابعة والتشغيل الشهري</span>
+        <h1>حافظ على استقرار موقعك أو متجرك وتشغيله اليومي <span>بثقة واستمرارية</span></h1>
         <p class="lead">
-          خدمة متابعة وتشغيل شهرية من <strong>خدمات الإنترنت</strong> لأصحاب المواقع والمتاجر والأنشطة الرقمية؛ تشمل المراقبة، الصيانة الوقائية، متابعة الأتمتة والتنبيهات، وتعديلات تشغيلية واضحة ضمن نطاق محدد.
+          خدمة متابعة وتشغيل شهرية من <strong>خدمات الإنترنت الشاملة</strong> للمواقع والمتاجر والأنشطة الرقمية؛ تشمل المراقبة، الصيانة الوقائية، متابعة الأتمتة والتنبيهات، وتعديلات تشغيلية واضحة ضمن نطاق محدد.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">ابدأ الاشتراك الشهري</a>
-          <a href="#included" class="btn btn-secondary">تعرّف على ما يشمله الشهر</a>
+          <a href="#contact" class="btn btn-gold">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>ابدأ الاشتراك الشهري</span>
+          </a>
+          <a href="#included" class="btn btn-outline">تعرّف على ما يشمله الشهر</a>
         </div>
       </div>
     </section>
@@ -313,24 +335,33 @@
         </div>
         <div class="grid-3">
           <div class="card">
-            <h3>المراقبة والاستقرار</h3>
+            <div class="card-head">
+              <i class="fa-solid fa-chart-line"></i>
+              <h3>المراقبة والاستقرار</h3>
+            </div>
             <ul class="clean">
-              <li>متابعة جاهزية الموقع أو المتجر وفحص المسارات الأساسية مثل السلة والدفع والنماذج.</li>
-              <li>رصد الأعطال الطارئة ومعالجة المشاكل المشمولة ضمن النطاق.</li>
+              <li><i class="fa-solid fa-circle"></i><span>متابعة جاهزية الموقع أو المتجر وفحص المسارات الأساسية مثل السلة والدفع والنماذج.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>رصد الأعطال الطارئة ومعالجة المشاكل المشمولة ضمن النطاق.</span></li>
             </ul>
           </div>
           <div class="card">
-            <h3>الصيانة ومتابعة الأتمتة</h3>
+            <div class="card-head">
+              <i class="fa-solid fa-gears"></i>
+              <h3>الصيانة ومتابعة الأتمتة</h3>
+            </div>
             <ul class="clean">
-              <li>تطبيق التحديثات بعد التحقق والحفاظ على نسخ احتياطية منظمة.</li>
-              <li>التأكد من استمرار عمل تدفقات الربط أو التنبيهات أو رسائل المتابعة.</li>
+              <li><i class="fa-solid fa-circle"></i><span>تطبيق التحديثات بعد التحقق والحفاظ على نسخ احتياطية منظمة.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>التأكد من استمرار عمل تدفقات الربط أو التنبيهات أو رسائل المتابعة.</span></li>
             </ul>
           </div>
           <div class="card">
-            <h3>تعديلات محدودة وملخص شهري</h3>
+            <div class="card-head">
+              <i class="fa-solid fa-file-lines"></i>
+              <h3>تعديلات محدودة وملخص شهري</h3>
+            </div>
             <ul class="clean">
-              <li>تنفيذ تعديلات تشغيلية بسيطة محدودة شهريًا ضمن السقف المتفق عليه.</li>
-              <li>ملخص ختامي يوضّح ما تم فحصه أو معالجته أو تحسينه خلال الشهر.</li>
+              <li><i class="fa-solid fa-circle"></i><span>تنفيذ تعديلات تشغيلية بسيطة محدودة شهريًا ضمن السقف المتفق عليه.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>ملخص ختامي يوضّح ما تم فحصه أو معالجته أو تحسينه خلال الشهر.</span></li>
             </ul>
           </div>
         </div>
@@ -344,20 +375,26 @@
           <p>تحديد الحدود مسبقًا يحمي وقتك ويمنع أي التباس بين التأسيس/الإصلاح وبين المتابعة الشهرية.</p>
         </div>
         <div class="grid-2">
-          <div class="card box-warn">
-            <h3>ما يدخل ضمن الباقة الشهرية</h3>
+          <div class="card">
+            <div class="card-head">
+              <i class="fa-solid fa-circle-check"></i>
+              <h3>ما يدخل ضمن الباقة الشهرية</h3>
+            </div>
             <ul class="clean">
-              <li>المراقبة الدورية، الصيانة الوقائية، ومتابعة الأنظمة والتنبيهات الفعّالة.</li>
-              <li>تعديلات بسيطة محدودة (حتى 4 طلبات تعديل بسيطة شهريًا مثل تحديث نص أو صورة أو منتج).</li>
-              <li>معالجة الأعطال التشغيلية الناتجة عن التحديثات أو الربط ضمن الباقة.</li>
+              <li><i class="fa-solid fa-circle"></i><span>المراقبة الدورية، الصيانة الوقائية، ومتابعة الأنظمة والتنبيهات الفعّالة.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>تعديلات بسيطة محدودة (حتى 4 طلبات تعديل بسيطة شهريًا مثل تحديث نص أو صورة أو منتج).</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>معالجة الأعطال التشغيلية الناتجة عن التحديثات أو الربط ضمن الباقة.</span></li>
             </ul>
           </div>
           <div class="card">
-            <h3>ما يُحتسب بشكل مستقل خارج الباقة</h3>
+            <div class="card-head">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <h3>ما يُحتسب بشكل مستقل خارج الباقة</h3>
+            </div>
             <ul class="clean">
-              <li>التأسيس الأولي أو البناء الجديد أو الفحص والإصلاح الشامل الشامل قبل بدء الاشتراك.</li>
-              <li>إضافة مزايا جديدة كليًا أو بناء صفحات كاملة أو تغييرات جوهرية في التصميم.</li>
-              <li>رسوم الاستضافة، الدومين، أو تكاليف المزودين والواجهات والرسائل الخارجية.</li>
+              <li><i class="fa-solid fa-circle"></i><span>التأسيس الأولي أو البناء الجديد أو الفحص والإصلاح الشامل قبل بدء الاشتراك.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>إضافة مزايا جديدة كليًا أو بناء صفحات كاملة أو تغييرات جوهرية في التصميم.</span></li>
+              <li><i class="fa-solid fa-circle"></i><span>رسوم الاستضافة، الدومين، أو تكاليف المزودين والواجهات والرسائل الخارجية.</span></li>
             </ul>
           </div>
         </div>
@@ -380,7 +417,7 @@
         </details>
         <details>
           <summary>كيف يتم التواصل وطلب الاشتراك؟</summary>
-          <p>يمكنك إرسال رابط موقعك أو متجرك مع نبذة سريعة عن احتياجك عبر قنوات التواصل المباشرة لتأكيد الملاءمة وبدء الاشتراك.</p>
+          <p>يمكنك إرسال رابط موقعك أو متجرك مع نبذة سريعة عن احتياجك عبر واتساب لتأكيد الملاءمة وبدء الاشتراك.</p>
         </details>
       </div>
     </section>
@@ -390,16 +427,16 @@
         <div class="cta-box">
           <div>
             <h2>جاهز لضبط استقرار موقعك أو متجرك شهريًا؟</h2>
-            <p style="color: var(--muted); margin-top: 6px;">
+            <p style="color: var(--text-muted); margin-top: 6px;">
               أرسل رابط موقعك أو متجرك ونوع المتابعة المطلوبة لنرتب البدء بشكل واضح.
             </p>
           </div>
           <div class="hero-actions">
-            <!-- استبدل الرابط التالي برابط واتساب أو نموذج التواصل الخاص بك قبل النشر -->
-            <a href="https://wa.me/966508928219" target="_blank" rel="noopener" class="btn btn-primary">
-              تواصل عبر واتساب
+            <a href="https://wa.me/966508928219" target="_blank" rel="noopener" class="btn btn-gold">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>تواصل عبر واتساب</span>
             </a>
-            <a href="#included" class="btn btn-secondary">مراجعة المزايا</a>
+            <a href="#included" class="btn btn-outline">مراجعة المزايا</a>
           </div>
         </div>
       </div>
@@ -408,7 +445,7 @@
 
   <footer>
     <div class="container">
-      <p>خدمات الإنترنت — باقة المتابعة والتشغيل الشهري للمواقع والمتاجر</p>
+      <p>خدمات الإنترنت الشاملة — باقة المتابعة والتشغيل الشهري للمواقع والمتاجر</p>
     </div>
   </footer>
 </body>
